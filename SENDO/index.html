@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SenDo • Class 11 Farewell Hub</title>
+  <link id="tabIcon" rel="icon" href="./assets/logo.jpg?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./sendo.css?v=6" />
+</head>
+<body class="on-home">
+  <div id="toastBanner" class="ig-toast is-hidden" role="status" aria-live="polite"></div>
+
+  <header class="ig-topbar">
+    <div class="ig-topbar-left">
+      <button id="sidebarToggle" class="ig-pill-btn" type="button" aria-expanded="true">Hide Nav</button>
+      <a href="#home" data-section="home" class="ig-brand-link">
+        <img id="headerLogoImg" src="./assets/logo.jpg?v=6" alt="SenDo Logo" class="ig-brand-logo" />
+        <span id="headerBrandTitle" class="ig-brand-title">SenDo</span>
+      </a>
+    </div>
+
+    <div class="ig-topbar-right">
+      <button id="enableNotifyBtn" class="ig-pill-btn" type="button">Enable Alerts</button>
+      <span id="passStatusBadge" class="ig-pass-badge">Guest</span>
+      <button id="openPassBtn" class="ig-pill-btn" type="button">Class 11 Pass</button>
+      <button id="logoutStudentBtn" class="ig-del-btn is-hidden" type="button">Log Out</button>
+    </div>
+  </header>
+
+  <div class="ig-app-shell">
+    <aside class="ig-sidebar" aria-label="Primary Navigation">
+      <nav class="ig-nav">
+        <button class="ig-nav-item is-active" type="button" data-section="home">
+          <span>01</span> Home &amp; Clocks
+        </button>
+        <button class="ig-nav-item" type="button" data-section="acts">
+          <span>02</span> Songs, Dances &amp; Skits
+        </button>
+        <button class="ig-nav-item" type="button" data-section="polls">
+          <span>03</span> Polls &amp; Voting
+        </button>
+        <button class="ig-nav-item" type="button" data-section="chat">
+          <span>04</span> Class 11 Chat
+        </button>
+        <button class="ig-nav-item" type="button" data-section="vc-desk">
+          <span>05</span> Vice Captain Desk
+        </button>
+      </nav>
+    </aside>
+
+    <main class="ig-main">
+      <!-- 01 HOME & CLOCKS -->
+      <section id="sec-home" class="view is-active">
+        <div class="ig-card">
+          <div class="ig-card-head">
+            <div>
+              <h1 class="ig-h1">SenDo • Class 11 Farewell Hub</h1>
+              <p class="ig-muted">Pitch acts, vote in live polls, coordinate in Class 11 chat, and check practice countdowns.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="ig-pill-btn" type="button" data-section="acts">Pitch an Act</button>
+              <button class="ig-pill-btn" type="button" data-section="chat">Open Chat</button>
+            </div>
+          </div>
+          <p id="pinnedNoticeDisplay" class="ig-notice-box">
+            No pinned notice yet. Enter the Class 11 generic key with your name and class/section to pitch acts, vote, and chat.
+          </p>
+        </div>
+
+        <div class="ig-two-col">
+          <div class="ig-card">
+            <h2 class="ig-h2">Live IST Clock</h2>
+            <div class="ig-clock-wrap">
+              <div class="ig-analog-clock" aria-hidden="true">
+                <div id="hourHand" class="ig-hand ig-hand--hour"></div>
+                <div id="minuteHand" class="ig-hand ig-hand--minute"></div>
+                <div id="secondHand" class="ig-hand ig-hand--second"></div>
+                <div class="ig-clock-center"></div>
+              </div>
+              <div>
+                <div id="istDigitalTime" class="ig-digital-time">--:--:-- IST</div>
+                <div id="istDateText" class="ig-muted"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ig-card">
+            <h2 class="ig-h2">Practice Countdown</h2>
+            <div id="practiceTitle" class="ig-h3">No practice session scheduled yet</div>
+            <div id="practiceMeta" class="ig-muted">Set by Desk</div>
+            <div id="practiceCountdown" class="ig-countdown">--:--:--</div>
+            <div id="practiceTargetText" class="ig-muted">No target time set yet</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 SONGS, DANCES & SKITS -->
+      <section id="sec-acts" class="view">
+        <div class="ig-card">
+          <div class="ig-card-head">
+            <div>
+              <h2 class="ig-h2">Songs, Dances &amp; Skits</h2>
+              <p class="ig-muted">Submit performance ideas for Class 12 farewell and filter by category.</p>
+            </div>
+            <div class="ig-chips">
+              <button class="ig-chip is-active" type="button" data-filter="All">All</button>
+              <button class="ig-chip" type="button" data-filter="Song">Song</button>
+              <button class="ig-chip" type="button" data-filter="Dance">Dance</button>
+              <button class="ig-chip" type="button" data-filter="Skit">Skit</button>
+              <button class="ig-chip" type="button" data-filter="Other">Other</button>
+            </div>
+          </div>
+
+          <form id="pitchForm" class="ig-form-grid" style="margin-top:14px;">
+            <select id="pitchCategory" aria-label="Pitch category">
+              <option value="Song">Song</option>
+              <option value="Dance">Dance</option>
+              <option value="Skit">Skit</option>
+              <option value="Other">Other</option>
+            </select>
+            <input id="pitchTitle" type="text" maxlength="100" placeholder="Act title (e.g., Retro Medley, Skit)" autocomplete="off" required />
+            <input id="pitchNotes" type="text" maxlength="240" placeholder="Short notes (performers, duration, track)..." autocomplete="off" />
+            <button type="submit" class="ig-btn-primary">Submit Pitch</button>
+          </form>
+        </div>
+
+        <div id="lineupGrid" class="ig-grid-cards" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 03 POLLS & VOTING -->
+      <section id="sec-polls" class="view">
+        <div class="ig-card">
+          <h2 class="ig-h2">Create Poll (Desk)</h2>
+          <p class="ig-muted">Desk moderators can launch polls with multiple options and attach a compressed image.</p>
+
+          <form id="pollForm" class="ig-form-stack is-hidden" style="margin-top:12px;">
+            <div class="ig-form-row">
+              <select id="pollCategory" aria-label="Poll category">
+                <option value="Song">Song</option>
+                <option value="Dance">Dance</option>
+                <option value="Skit">Skit</option>
+                <option value="Other">Other</option>
+              </select>
+              <input id="pollQuestion" type="text" maxlength="120" placeholder="Poll question..." autocomplete="off" required />
+            </div>
+
+            <input id="pollDetails" type="text" maxlength="220" placeholder="Optional details or paste image (Ctrl/Cmd+V)..." autocomplete="off" />
+
+            <div id="pollPasteZone" class="ig-paste-zone" tabindex="0">
+              <span id="pollPasteLabel" class="ig-muted">Click here or Details and paste an image (Ctrl/Cmd+V) — auto-compressed</span>
+              <button id="clearPollImageBtn" class="ig-del-btn is-hidden" type="button">Remove Image</button>
+              <img id="pollImagePreview" alt="Poll preview" class="is-hidden" style="max-width:200px; border-radius:8px; margin-top:8px; display:block;" />
+            </div>
+
+            <div id="pollOptionsBuilder" class="ig-form-stack">
+              <input class="ig-poll-opt-input" type="text" maxlength="80" placeholder="Option 1" autocomplete="off" required />
+              <input class="ig-poll-opt-input" type="text" maxlength="80" placeholder="Option 2" autocomplete="off" required />
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="addPollOptionBtn" class="ig-pill-btn" type="button">+ Add Option</button>
+              <button type="submit" class="ig-btn-primary">Publish Poll</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="pollsList" class="ig-grid-cards" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 04 CLASS 11 CHAT (SENDO MESSENGER) -->
+      <section id="sec-chat" class="view">
+        <div class="sd-chat-shell">
+          <header class="sd-chat-topbar">
+            <div>
+              <h2 class="ig-h2">SenDo Class 11 Room</h2>
+              <span class="sd-chat-sub">Live coordination • Replies, photo pins &amp; instant sync</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span id="chatLockBadge" class="ig-tag ig-tag--grad">Room Open</span>
+              <button id="quickRoomToggleBtn" class="ig-pill-btn is-hidden" type="button">Close Room</button>
+            </div>
+          </header>
+
+          <div id="pinnedImagesBar" class="sd-pinned-strip is-hidden"></div>
+          <div id="chatStream" class="sd-canvas" aria-live="polite"></div>
+
+          <div id="chatReplyPreview" class="sd-dock-bar is-hidden">
+            <span id="chatReplyLabel" class="ig-muted"></span>
+            <button id="clearReplyBtn" class="ig-del-btn" type="button">Cancel</button>
+          </div>
+
+          <div id="chatAttachPreview" class="sd-dock-bar is-hidden">
+            <span id="chatAttachLabel" class="ig-muted"></span>
+            <button id="clearAttachBtn" class="ig-del-btn" type="button">Remove</button>
+          </div>
+
+          <form id="chatSendForm" class="sd-composer">
+            <input
+              id="chatMessageInput"
+              type="text"
+              maxlength="500"
+              placeholder="Message Class 11 or paste a photo (Ctrl/Cmd+V)..."
+              autocomplete="off"
+            />
+            <select id="chatPinDuration" class="ig-pin-select" aria-label="Pin photo timer on send">
+              <option value="">No pin</option>
+              <option value="3600000">Pin 1h</option>
+              <option value="21600000">Pin 6h</option>
+              <option value="86400000">Pin 24h</option>
+              <option value="604800000">Pin 7d</option>
+            </select>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 05 VICE CAPTAIN DESK -->
+      <section id="sec-vc-desk" class="view">
+        <div class="ig-card">
+          <h2 class="ig-h2">Vice Captain Desk</h2>
+          <p class="ig-muted">Unlock moderation tools with the Desk secret key.</p>
+
+          <form id="vcUnlockForm" class="ig-form-grid" style="margin-top:12px;">
+            <input id="vcNameInput" type="text" maxlength="60" placeholder="Moderator name" autocomplete="off" required />
+            <select id="vcKindSelect" aria-label="Moderator slot">
+              <option value="boy">Boy VC Slot</option>
+              <option value="girl">Girl VC Slot</option>
+            </select>
+            <input id="vcSecretKeyInput" type="password" maxlength="60" placeholder="Desk secret key" autocomplete="off" required />
+            <button type="submit" class="ig-btn-primary">Unlock Desk</button>
+          </form>
+
+          <div id="vcControlsPanel" class="is-hidden" style="margin-top:14px;">
+            <div class="ig-two-col">
+              <form id="clockUpdateForm" class="ig-card ig-form-stack">
+                <h3 class="ig-h3">Update Practice Clock</h3>
+                <input id="vcPracticeTitle" type="text" maxlength="100" placeholder="Session title" autocomplete="off" required />
+                <input id="vcPracticeMeta" type="text" maxlength="120" placeholder="Venue / batch details" autocomplete="off" />
+                <input id="vcPracticeTime" type="datetime-local" />
+                <button type="submit" class="ig-btn-primary">Save Clock</button>
+              </form>
+
+              <form id="noticeUpdateForm" class="ig-card ig-form-stack">
+                <h3 class="ig-h3">Pinned Notice &amp; Room Lock</h3>
+                <textarea id="vcNoticeText" rows="3" maxlength="320" placeholder="Pinned notice text..."></textarea>
+                <label class="ig-check-label">
+                  <input id="vcChatLockedCheck" type="checkbox" />
+                  <span>Close Class 11 chat room for students</span>
+                </label>
+                <button type="submit" class="ig-btn-primary">Update Notice &amp; Room</button>
+              </form>
+            </div>
+
+            <div class="ig-card" style="margin-top:14px;">
+              <h3 class="ig-h3">Moderate Pitches &amp; Polls</h3>
+              <div id="vcModerationList" style="display:grid; gap:8px; margin-top:10px;"></div>
+            </div>
+
+            <div class="ig-card" style="margin-top:14px;">
+              <div class="ig-card-head">
+                <div>
+                  <h3 class="ig-h3">Student Login Log &amp; Re-Login</h3>
+                  <span id="vcLoginSummaryText" class="ig-muted">0 total • 0 logged out</span>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button id="exportLoginsCsvBtn" class="ig-pill-btn" type="button">Export CSV</button>
+                  <button id="exportLoginsJsonBtn" class="ig-pill-btn" type="button">Export JSON</button>
+                </div>
+              </div>
+
+              <div style="margin-top:10px;">
+                <input
+                  id="vcLoginSearchInput"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Search name or class to allow re-login..."
+                  autocomplete="off"
+                  style="width:100%;"
+                />
+              </div>
+
+              <div id="vcStudentLoginsList" style="display:grid; gap:6px; margin-top:10px; max-height:180px; overflow-y:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM MOBILE NAV -->
+  <nav class="ig-mob-nav" aria-label="Mobile Navigation">
+    <button class="ig-mob-btn is-active" type="button" data-section="home">Home</button>
+    <button class="ig-mob-btn" type="button" data-section="acts">Acts</button>
+    <button class="ig-mob-btn" type="button" data-section="polls">Polls</button>
+    <button class="ig-mob-btn" type="button" data-section="chat">Chat</button>
+    <button class="ig-mob-btn" type="button" data-section="vc-desk">Desk</button>
+  </nav>
+
+  <!-- STUDENT PASS MODAL -->
+  <dialog id="passDialog" class="ig-dialog">
+    <form id="passForm" class="ig-form-stack">
+      <h3 class="ig-h3">Class 11 Pass</h3>
+      <p class="ig-muted">Enter your name, class/section, and the Class 11 key to participate.</p>
+      <input id="studentNameInput" type="text" maxlength="60" placeholder="Your name" autocomplete="off" required />
+      <input id="studentClassInput" type="text" maxlength="20" placeholder="Class &amp; Section (e.g., XI-A)" autocomplete="off" required />
+      <input id="genericKeyInput" type="text" maxlength="30" placeholder="Class 11 key" autocomplete="off" required />
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+        <button id="cancelPassBtn" class="ig-pill-btn" type="button">Cancel</button>
+        <button type="submit" class="ig-btn-primary">Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./sendo.js?v=6"></script>
+</body>
+</html>
