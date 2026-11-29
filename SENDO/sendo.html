@@ -4,11 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SenDo • Class 11 Farewell Hub</title>
-  <link id="tabIcon" rel="icon" href="./assets/logo.jpg?v=6" />
+  <meta
+    name="description"
+    content="SenDo Class 11 Farewell Hub — pitch songs, dances, and skits, vote in live polls, coordinate in Class 11 chat, and track practice countdowns."
+  />
+  <meta name="robots" content="index, follow" />
+  <link id="canonicalLink" rel="canonical" href="./" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SenDo • Class 11 Farewell Hub" />
+  <meta
+    property="og:description"
+    content="Pitch acts, vote in live polls, coordinate in Class 11 chat, and check practice countdowns."
+  />
+  <meta property="og:image" content="./assets/kvs-banner.jpg?v=7" />
+
+  <link id="tabIcon" rel="icon" href="./assets/logo.jpg?v=7" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./sendo.css?v=6" />
+  <link rel="stylesheet" href="./sendo.css?v=7" />
 </head>
 <body class="on-home">
   <div id="toastBanner" class="ig-toast is-hidden" role="status" aria-live="polite"></div>
@@ -17,7 +32,7 @@
     <div class="ig-topbar-left">
       <button id="sidebarToggle" class="ig-pill-btn" type="button" aria-expanded="true">Hide Nav</button>
       <a href="#home" data-section="home" class="ig-brand-link">
-        <img id="headerLogoImg" src="./assets/logo.jpg?v=6" alt="SenDo Logo" class="ig-brand-logo" />
+        <img id="headerLogoImg" src="./assets/logo.jpg?v=7" alt="SenDo Logo" class="ig-brand-logo" />
         <span id="headerBrandTitle" class="ig-brand-title">SenDo</span>
       </a>
     </div>
@@ -34,13 +49,13 @@
     <aside class="ig-sidebar" aria-label="Primary Navigation">
       <nav class="ig-nav">
         <button class="ig-nav-item is-active" type="button" data-section="home">
-          <span>01</span> Home &amp; Clocks
+          <span>01</span> Home & Clocks
         </button>
         <button class="ig-nav-item" type="button" data-section="acts">
-          <span>02</span> Songs, Dances &amp; Skits
+          <span>02</span> Songs, Dances & Skits
         </button>
         <button class="ig-nav-item" type="button" data-section="polls">
-          <span>03</span> Polls &amp; Voting
+          <span>03</span> Polls & Voting
         </button>
         <button class="ig-nav-item" type="button" data-section="chat">
           <span>04</span> Class 11 Chat
@@ -52,7 +67,6 @@
     </aside>
 
     <main class="ig-main">
-      <!-- 01 HOME & CLOCKS -->
       <section id="sec-home" class="view is-active">
         <div class="ig-card">
           <div class="ig-card-head">
@@ -97,12 +111,11 @@
         </div>
       </section>
 
-      <!-- 02 SONGS, DANCES & SKITS -->
       <section id="sec-acts" class="view">
         <div class="ig-card">
           <div class="ig-card-head">
             <div>
-              <h2 class="ig-h2">Songs, Dances &amp; Skits</h2>
+              <h2 class="ig-h2">Songs, Dances & Skits</h2>
               <p class="ig-muted">Submit performance ideas for Class 12 farewell and filter by category.</p>
             </div>
             <div class="ig-chips">
@@ -130,7 +143,6 @@
         <div id="lineupGrid" class="ig-grid-cards" style="margin-top:14px;"></div>
       </section>
 
-      <!-- 03 POLLS & VOTING -->
       <section id="sec-polls" class="view">
         <div class="ig-card">
           <h2 class="ig-h2">Create Poll (Desk)</h2>
@@ -170,13 +182,12 @@
         <div id="pollsList" class="ig-grid-cards" style="margin-top:14px;"></div>
       </section>
 
-      <!-- 04 CLASS 11 CHAT (SENDO MESSENGER) -->
       <section id="sec-chat" class="view">
         <div class="sd-chat-shell">
           <header class="sd-chat-topbar">
             <div>
               <h2 class="ig-h2">SenDo Class 11 Room</h2>
-              <span class="sd-chat-sub">Live coordination • Replies, photo pins &amp; instant sync</span>
+              <span class="sd-chat-sub">Live coordination • Replies, photo pins & instant sync</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <span id="chatLockBadge" class="ig-tag ig-tag--grad">Room Open</span>
@@ -217,7 +228,6 @@
         </div>
       </section>
 
-      <!-- 05 VICE CAPTAIN DESK -->
       <section id="sec-vc-desk" class="view">
         <div class="ig-card">
           <h2 class="ig-h2">Vice Captain Desk</h2>
@@ -244,25 +254,25 @@
               </form>
 
               <form id="noticeUpdateForm" class="ig-card ig-form-stack">
-                <h3 class="ig-h3">Pinned Notice &amp; Room Lock</h3>
+                <h3 class="ig-h3">Pinned Notice & Room Lock</h3>
                 <textarea id="vcNoticeText" rows="3" maxlength="320" placeholder="Pinned notice text..."></textarea>
                 <label class="ig-check-label">
                   <input id="vcChatLockedCheck" type="checkbox" />
                   <span>Close Class 11 chat room for students</span>
                 </label>
-                <button type="submit" class="ig-btn-primary">Update Notice &amp; Room</button>
+                <button type="submit" class="ig-btn-primary">Update Notice & Room</button>
               </form>
             </div>
 
             <div class="ig-card" style="margin-top:14px;">
-              <h3 class="ig-h3">Moderate Pitches &amp; Polls</h3>
+              <h3 class="ig-h3">Moderate Pitches & Polls</h3>
               <div id="vcModerationList" style="display:grid; gap:8px; margin-top:10px;"></div>
             </div>
 
             <div class="ig-card" style="margin-top:14px;">
               <div class="ig-card-head">
                 <div>
-                  <h3 class="ig-h3">Student Login Log &amp; Re-Login</h3>
+                  <h3 class="ig-h3">Student Login Log & Re-Login</h3>
                   <span id="vcLoginSummaryText" class="ig-muted">0 total • 0 logged out</span>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -290,7 +300,6 @@
     </main>
   </div>
 
-  <!-- BOTTOM MOBILE NAV -->
   <nav class="ig-mob-nav" aria-label="Mobile Navigation">
     <button class="ig-mob-btn is-active" type="button" data-section="home">Home</button>
     <button class="ig-mob-btn" type="button" data-section="acts">Acts</button>
@@ -299,13 +308,12 @@
     <button class="ig-mob-btn" type="button" data-section="vc-desk">Desk</button>
   </nav>
 
-  <!-- STUDENT PASS MODAL -->
   <dialog id="passDialog" class="ig-dialog">
     <form id="passForm" class="ig-form-stack">
       <h3 class="ig-h3">Class 11 Pass</h3>
       <p class="ig-muted">Enter your name, class/section, and the Class 11 key to participate.</p>
       <input id="studentNameInput" type="text" maxlength="60" placeholder="Your name" autocomplete="off" required />
-      <input id="studentClassInput" type="text" maxlength="20" placeholder="Class &amp; Section (e.g., XI-A)" autocomplete="off" required />
+      <input id="studentClassInput" type="text" maxlength="20" placeholder="Class & Section (e.g., XI-A)" autocomplete="off" required />
       <input id="genericKeyInput" type="text" maxlength="30" placeholder="Class 11 key" autocomplete="off" required />
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
         <button id="cancelPassBtn" class="ig-pill-btn" type="button">Cancel</button>
@@ -314,6 +322,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="./sendo.js?v=6"></script>
+  <script type="module" src="./sendo.js?v=7"></script>
 </body>
 </html>
